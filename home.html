@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vehicle Parking Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .navbar {
+            background: #1e293b;
+            padding: 18px 40px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-box {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 42px;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        🚗 Smart Vehicle Parking
+    </div>
+
+    <div class="hero">
+
+        <div class="hero-box">
+
+            <h1>Vehicle Parking Detection System</h1>
+
+            <p>
+                AI Based Smart Parking Detection using
+                Python, Flask, OpenCV and YOLO.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}" class="btn">
+                Get Started
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

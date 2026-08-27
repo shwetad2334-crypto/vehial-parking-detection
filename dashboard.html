@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-square-parking"></i>
+            <span>Smart Parking</span>
+        </div>
+
+        <div class="user-box">
+
+            <div class="user-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div>
+                <h3>{{ session["user_name"] }}</h3>
+                <p>Parking Admin</p>
+            </div>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="menu-item active">
+
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('parking_detection') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-car-side"></i>
+                <span>Parking Detection</span>
+
+            </a>
+
+
+            <a href="{{ url_for('slot_management') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-square-parking"></i>
+                <span>Slot Management</span>
+
+            </a>
+
+
+            <a href="{{ url_for('vehicle_records') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-list"></i>
+                <span>Vehicle Records</span>
+
+            </a>
+
+
+            <a href="{{ url_for('reports') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Reports</span>
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-user-circle"></i>
+                <span>Profile</span>
+
+            </a>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <strong>{{ session["user_name"] }}</strong> 👋
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="date-box">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate"></span>
+
+                </div>
+
+
+                <div class="profile-small">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= STAT CARDS ================= -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL VEHICLES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-car"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <p>Total Vehicles</p>
+
+                    <h2>{{ total_vehicles }}</h2>
+
+                    <span>
+                        Detected Vehicles
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- OCCUPIED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+
+                    <i class="fa-solid fa-car-burst"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <p>Occupied Slots</p>
+
+                    <h2>{{ occupied_slots }}</h2>
+
+                    <span>
+                        Currently Occupied
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVAILABLE -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-square-parking"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <p>Available Slots</p>
+
+                    <h2>{{ available_slots }}</h2>
+
+                    <span>
+                        Ready for Parking
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL SLOTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <p>Total Parking Slots</p>
+
+                    <h2>50</h2>
+
+                    <span>
+                        Parking Capacity
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>Quick Actions</h2>
+
+                    <p>
+                        Manage your smart parking system
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <a href="{{ url_for('parking_detection') }}"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Detect Vehicle</h3>
+
+                        <p>
+                            Upload image and detect vehicles using AI
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="{{ url_for('slot_management') }}"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+
+                        <i class="fa-solid fa-square-parking"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Manage Slots</h3>
+
+                        <p>
+                            Check available and occupied parking slots
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="{{ url_for('vehicle_records') }}"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+
+                        <i class="fa-solid fa-car-rear"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Vehicle Records</h3>
+
+                        <p>
+                            View all detected vehicle records
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="{{ url_for('reports') }}"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>View Reports</h3>
+
+                        <p>
+                            Analyze parking detection reports
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECENT RECORDS ================= -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Recent Vehicle Records</h2>
+
+                    <p>
+                        Latest detected vehicles
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('vehicle_records') }}"
+                   class="view-all">
+
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                {% if recent_records %}
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Vehicle Type</th>
+
+                            <th>Slot</th>
+
+                            <th>Status</th>
+
+                            <th>Confidence</th>
+
+                            <th>Detected At</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for record in recent_records %}
+
+                        <tr>
+
+                            <td>
+                                #{{ record["id"] }}
+                            </td>
+
+
+                            <td>
+
+                                <div class="vehicle-name">
+
+                                    <span class="vehicle-circle">
+
+                                        <i class="fa-solid fa-car"></i>
+
+                                    </span>
+
+                                    {{ record["vehicle_type"] or "Vehicle" }}
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ record["slot_number"] or "Not Assigned" }}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if record["status"] == "Detected" %}
+
+                                    <span class="status detected">
+                                        Detected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status">
+                                        {{ record["status"] }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if record["confidence"] %}
+
+                                    {{ "%.1f"|format(record["confidence"]) }}%
+
+                                {% else %}
+
+                                    --
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ record["detected_at"] or "--" }}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                {% else %}
+
+                    <div class="empty">
+
+                        <i class="fa-solid fa-car"></i>
+
+                        <h3>No Vehicle Records</h3>
+
+                        <p>
+                            Start vehicle detection to create records.
+                        </p>
+
+                        <a href="{{ url_for('parking_detection') }}">
+                            Start Detection
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                © 2026 Smart Parking System |
+                AI & ML Based Vehicle Detection
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // Current Date
+
+    const dateElement =
+        document.getElementById("currentDate");
+
+    const today = new Date();
+
+    dateElement.textContent =
+        today.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+</script>
+
+</body>
+
+</html>

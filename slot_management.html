@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Slot Management</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/slots.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>
+<i class="fa-solid fa-square-parking"></i>
+Smart Parking
+</h2>
+
+<a href="{{ url_for('dashboard') }}">
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+</a>
+
+<a href="{{ url_for('parking_detection') }}">
+<i class="fa-solid fa-car"></i>
+Parking Detection
+</a>
+
+<a class="active"
+href="{{ url_for('slot_management') }}">
+<i class="fa-solid fa-square-parking"></i>
+Slot Management
+</a>
+
+<a href="{{ url_for('vehicle_records') }}">
+<i class="fa-solid fa-list"></i>
+Vehicle Records
+</a>
+
+<a href="{{ url_for('reports') }}">
+<i class="fa-solid fa-chart-column"></i>
+Reports
+</a>
+
+<a href="{{ url_for('profile') }}">
+<i class="fa-solid fa-user"></i>
+Profile
+</a>
+
+<a href="{{ url_for('about') }}">
+<i class="fa-solid fa-circle-info"></i>
+About
+</a>
+
+<a href="{{ url_for('logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</aside>
+
+
+<main class="main">
+
+<h1>Slot Management</h1>
+
+<p class="subtitle">
+Monitor parking slot availability
+</p>
+
+
+<div class="summary">
+
+<div class="summary-card total">
+<i class="fa-solid fa-layer-group"></i>
+<div>
+<h3>{{ total_slots }}</h3>
+<p>Total Slots</p>
+</div>
+</div>
+
+
+<div class="summary-card occupied">
+<i class="fa-solid fa-car"></i>
+<div>
+<h3>{{ occupied_slots }}</h3>
+<p>Occupied</p>
+</div>
+</div>
+
+
+<div class="summary-card available">
+<i class="fa-solid fa-square-parking"></i>
+<div>
+<h3>{{ available_slots }}</h3>
+<p>Available</p>
+</div>
+</div>
+
+</div>
+
+
+<div class="slots">
+
+{% for slot in slots %}
+
+<div class="slot
+{% if slot['status'] == 'Occupied' %}
+occupied
+{% else %}
+available
+{% endif %}">
+
+<i class="fa-solid fa-car"></i>
+
+<h3>
+{{ slot["slot_number"] }}
+</h3>
+
+<p>
+{{ slot["status"] }}
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>

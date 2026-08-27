@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/reports.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>
+<i class="fa-solid fa-square-parking"></i>
+Smart Parking
+</h2>
+
+<a href="{{ url_for('dashboard') }}">
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+</a>
+
+<a href="{{ url_for('parking_detection') }}">
+<i class="fa-solid fa-car"></i>
+Parking Detection
+</a>
+
+<a href="{{ url_for('slot_management') }}">
+<i class="fa-solid fa-square-parking"></i>
+Slot Management
+</a>
+
+<a href="{{ url_for('vehicle_records') }}">
+<i class="fa-solid fa-list"></i>
+Vehicle Records
+</a>
+
+<a class="active"
+href="{{ url_for('reports') }}">
+<i class="fa-solid fa-chart-column"></i>
+Reports
+</a>
+
+<a href="{{ url_for('profile') }}">
+<i class="fa-solid fa-user"></i>
+Profile
+</a>
+
+<a href="{{ url_for('about') }}">
+<i class="fa-solid fa-circle-info"></i>
+About
+</a>
+
+<a href="{{ url_for('logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</aside>
+
+
+<main class="main">
+
+<h1>Parking Reports</h1>
+
+<p class="subtitle">
+Vehicle detection and parking statistics
+</p>
+
+
+<div class="report-grid">
+
+<div class="report-card">
+<i class="fa-solid fa-car"></i>
+<h3>{{ total_vehicles }}</h3>
+<p>Total Vehicles</p>
+</div>
+
+<div class="report-card">
+<i class="fa-solid fa-circle-check"></i>
+<h3>{{ total_detected }}</h3>
+<p>Detected Vehicles</p>
+</div>
+
+<div class="report-card">
+<i class="fa-solid fa-car-side"></i>
+<h3>{{ total_cars }}</h3>
+<p>Cars</p>
+</div>
+
+<div class="report-card">
+<i class="fa-solid fa-motorcycle"></i>
+<h3>{{ total_bikes }}</h3>
+<p>Motorcycles</p>
+</div>
+
+<div class="report-card">
+<i class="fa-solid fa-bus"></i>
+<h3>{{ total_buses }}</h3>
+<p>Buses</p>
+</div>
+
+<div class="report-card">
+<i class="fa-solid fa-truck"></i>
+<h3>{{ total_trucks }}</h3>
+<p>Trucks</p>
+</div>
+
+</div>
+
+
+<div class="table-box">
+
+<h2>Detection History</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Vehicle</th>
+<th>Slot</th>
+<th>Confidence</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for record in records %}
+
+<tr>
+
+<td>#{{ record["id"] }}</td>
+
+<td>{{ record["vehicle_type"] or "Vehicle" }}</td>
+
+<td>{{ record["slot_number"] or "--" }}</td>
+
+<td>
+{% if record["confidence"] %}
+{{ "%.1f"|format(record["confidence"]) }}%
+{% else %}
+--
+{% endif %}
+</td>
+
+<td>{{ record["detected_at"] or "--" }}</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+<td colspan="5" class="no-data">
+No records available
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+Flask==3.0.3
+opencv-python
+ultralytics
+numpy
+pandas
+Pillow
+reportlab
+matplotlib

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/parking.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <h2>
+            <i class="fa-solid fa-square-parking"></i>
+            Smart Parking
+        </h2>
+
+        <a href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-gauge"></i>
+            Dashboard
+        </a>
+
+        <a class="active"
+           href="{{ url_for('parking_detection') }}">
+            <i class="fa-solid fa-car"></i>
+            Parking Detection
+        </a>
+
+        <a href="{{ url_for('slot_management') }}">
+            <i class="fa-solid fa-square-parking"></i>
+            Slot Management
+        </a>
+
+        <a href="{{ url_for('vehicle_records') }}">
+            <i class="fa-solid fa-list"></i>
+            Vehicle Records
+        </a>
+
+        <a href="{{ url_for('reports') }}">
+            <i class="fa-solid fa-chart-column"></i>
+            Reports
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="{{ url_for('about') }}">
+            <i class="fa-solid fa-circle-info"></i>
+            About
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Vehicle Parking Detection</h1>
+
+                <p>
+                    AI & ML based vehicle detection system
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="upload-card">
+
+            <div class="upload-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <h2>Upload Parking Image</h2>
+
+            <p>
+                Upload an image of the parking area
+                to detect vehicles.
+            </p>
+
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="image"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       required>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Detect Vehicles
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        {% if image %}
+
+        <div class="result-card">
+
+            <h2>
+                <i class="fa-solid fa-chart-simple"></i>
+                Detection Result
+            </h2>
+
+
+            <div class="result-image">
+
+                <img src="{{ url_for('static',
+                         filename='results/' + image) }}"
+                     alt="Detection Result">
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat occupied">
+
+                    <i class="fa-solid fa-car"></i>
+
+                    <h3>{{ occupied }}</h3>
+
+                    <p>Occupied Slots</p>
+
+                </div>
+
+
+                <div class="stat available">
+
+                    <i class="fa-solid fa-square-parking"></i>
+
+                    <h3>{{ available }}</h3>
+
+                    <p>Available Slots</p>
+
+                </div>
+
+
+                <div class="stat total">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <h3>{{ total_slots }}</h3>
+
+                    <p>Total Slots</p>
+
+                </div>
+
+            </div>
+
+
+            {% if vehicle_types %}
+
+            <div class="vehicle-list">
+
+                <h3>Detected Vehicles</h3>
+
+                {% for vehicle in vehicle_types %}
+
+                <span>
+                    <i class="fa-solid fa-car"></i>
+                    {{ vehicle }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

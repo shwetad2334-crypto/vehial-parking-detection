@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Smart Parking</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/about.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>
+<i class="fa-solid fa-square-parking"></i>
+Smart Parking
+</h2>
+
+<a href="{{ url_for('dashboard') }}">
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+</a>
+
+<a href="{{ url_for('parking_detection') }}">
+<i class="fa-solid fa-car"></i>
+Parking Detection
+</a>
+
+<a href="{{ url_for('slot_management') }}">
+<i class="fa-solid fa-square-parking"></i>
+Slot Management
+</a>
+
+<a href="{{ url_for('vehicle_records') }}">
+<i class="fa-solid fa-list"></i>
+Vehicle Records
+</a>
+
+<a href="{{ url_for('reports') }}">
+<i class="fa-solid fa-chart-column"></i>
+Reports
+</a>
+
+<a href="{{ url_for('profile') }}">
+<i class="fa-solid fa-user"></i>
+Profile
+</a>
+
+<a class="active"
+href="{{ url_for('about') }}">
+<i class="fa-solid fa-circle-info"></i>
+About
+</a>
+
+<a href="{{ url_for('logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</aside>
+
+
+<main class="main">
+
+<div class="hero">
+
+<i class="fa-solid fa-square-parking"></i>
+
+<h1>Smart Vehicle Parking Detection</h1>
+
+<p>
+AI & ML Based Parking Management System
+</p>
+
+</div>
+
+
+<div class="content">
+
+<div class="card">
+
+<i class="fa-solid fa-brain"></i>
+
+<h2>About Project</h2>
+
+<p>
+Smart Vehicle Parking Detection System is an
+AI and Machine Learning based web application
+designed to detect vehicles from parking area
+images and manage parking slots efficiently.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h2>Project Objective</h2>
+
+<p>
+The main objective of this project is to reduce
+manual parking management and automatically
+identify vehicles and occupied parking spaces.
+</p>
+
+</div>
+
+
+<div class="features">
+
+<h2>Key Features</h2>
+
+<div class="feature-grid">
+
+<div>
+<i class="fa-solid fa-camera"></i>
+<h3>Vehicle Detection</h3>
+<p>Detect vehicles using YOLO AI model.</p>
+</div>
+
+<div>
+<i class="fa-solid fa-square-parking"></i>
+<h3>Slot Management</h3>
+<p>Monitor occupied and available slots.</p>
+</div>
+
+<div>
+<i class="fa-solid fa-database"></i>
+<h3>Vehicle Records</h3>
+<p>Store detected vehicle information.</p>
+</div>
+
+<div>
+<i class="fa-solid fa-chart-column"></i>
+<h3>Reports</h3>
+<p>View parking detection statistics.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="technology">
+
+<h2>Technologies Used</h2>
+
+<span>Python</span>
+<span>Flask</span>
+<span>YOLO</span>
+<span>OpenCV</span>
+<span>SQLite</span>
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>

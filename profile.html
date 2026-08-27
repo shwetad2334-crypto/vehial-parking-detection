@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/profile.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>
+<i class="fa-solid fa-square-parking"></i>
+Smart Parking
+</h2>
+
+<a href="{{ url_for('dashboard') }}">
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+</a>
+
+<a href="{{ url_for('parking_detection') }}">
+<i class="fa-solid fa-car"></i>
+Parking Detection
+</a>
+
+<a href="{{ url_for('slot_management') }}">
+<i class="fa-solid fa-square-parking"></i>
+Slot Management
+</a>
+
+<a href="{{ url_for('vehicle_records') }}">
+<i class="fa-solid fa-list"></i>
+Vehicle Records
+</a>
+
+<a href="{{ url_for('reports') }}">
+<i class="fa-solid fa-chart-column"></i>
+Reports
+</a>
+
+<a class="active"
+href="{{ url_for('profile') }}">
+<i class="fa-solid fa-user"></i>
+Profile
+</a>
+
+<a href="{{ url_for('about') }}">
+<i class="fa-solid fa-circle-info"></i>
+About
+</a>
+
+<a href="{{ url_for('logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</aside>
+
+
+<main class="main">
+
+<h1>My Profile</h1>
+
+<p class="subtitle">
+User account information
+</p>
+
+
+<div class="profile-card">
+
+<div class="avatar">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+
+<h2>
+{{ user["name"] }}
+</h2>
+
+<p class="role">
+Smart Parking User
+</p>
+
+
+<div class="details">
+
+<div>
+<i class="fa-solid fa-user"></i>
+
+<span>Name</span>
+
+<strong>
+{{ user["name"] }}
+</strong>
+
+</div>
+
+
+<div>
+<i class="fa-solid fa-envelope"></i>
+
+<span>Email</span>
+
+<strong>
+{{ user["email"] }}
+</strong>
+
+</div>
+
+
+<div>
+<i class="fa-solid fa-phone"></i>
+
+<span>Mobile</span>
+
+<strong>
+{{ user["mobile"] or "Not Added" }}
+</strong>
+
+</div>
+
+</div>
+
+
+<a class="logout-btn"
+href="{{ url_for('logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>
